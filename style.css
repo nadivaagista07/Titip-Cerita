@@ -6,7 +6,85 @@
     font-style: normal;
 }
 
+/* Font utama aplikasi: Poppins (dimuat dari Google Fonts di tiap halaman).
+   Cadangan: font sistem, jika Poppins gagal dimuat. */
+body {
+    font-family: 'Poppins', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif !important;
+}
+
 /* Class khusus untuk logo */
 .font-mooxy {
     font-family: 'Mooxy', sans-serif !important;
 }
+
+
+/* Dashboard dirancang untuk laptop/desktop.
+   - Lebar minimum nyaman 1280px: jendela yang lebih sempit bisa digeser ke samping
+     (tabel tidak menyempit sampai teksnya patah). Halaman login & keluar tidak terpengaruh.
+   - Di monitor besar, isi halaman dibatasi 1536px dan diletakkan di tengah area konten
+     (di samping sidebar), supaya tidak melar. */
+html { overflow-x: auto; }
+body[data-page]:not([data-page="login"]):not([data-page="keluar"]) { min-width: 1280px; }
+body[data-page]:not([data-page="login"]):not([data-page="keluar"]) > main {
+    max-width: 1536px;
+    margin-left: max(256px, calc(50vw - 640px)) !important;   /* 256px = lebar sidebar */
+}
+
+@media (max-width: 1023px) {
+    .lg\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)) !important; }
+    .lg\:col-span-2  { grid-column: span 2 / span 2 !important; }
+    .lg\:col-span-1  { grid-column: span 1 / span 1 !important; }
+}
+
+
+/* ===== Gradasi pastel lembut (palet TitipCerita) =====
+   Satu definisi dipakai di sidebar dan halaman login, jadi cukup ubah di sini. */
+:root { --tc-gradient: linear-gradient(180deg, #DDE5F8 0%, #E3F2EC 100%); }
+
+/* ===== Sidebar =====
+   Semua teks memakai navy penuh (#1E293B) agar kontras aman di atas gradasi. */
+aside {
+    background: var(--tc-gradient) !important;
+    border-right-color: rgba(30, 41, 59, 0.10) !important;
+}
+aside h1, aside p, aside a, aside svg, aside i { color: #1E293B !important; }
+aside a:hover { background-color: rgba(255, 255, 255, 0.5) !important; }
+
+/* menu aktif = pil putih semi-transparan */
+aside a[class~="bg-[#DBEAFE]"] { background-color: rgba(255, 255, 255, 0.8) !important; }
+
+/* tombol Keluar = pil putih, teks merah */
+aside a[href="keluar.html"] { background-color: rgba(255, 255, 255, 0.8) !important; }
+aside a[href="keluar.html"],
+aside a[href="keluar.html"] svg,
+aside a[href="keluar.html"] i { color: #B91C1C !important; }
+aside a[href="keluar.html"]:hover { background-color: #FFFFFF !important; }
+
+/* kolom search */
+aside input {
+    background-color: rgba(255, 255, 255, 0.5) !important;
+    border-color: rgba(30, 41, 59, 0.15) !important;
+    color: #1E293B !important;
+}
+aside input::placeholder { color: rgba(30, 41, 59, 0.65) !important; }
+
+
+/* ===== Halaman login & keluar: latar gradasi yang sama dengan sidebar ===== */
+body[data-page="login"],
+body[data-page="keluar"] {
+    background-color: #DDE5F8 !important;
+    background-image: var(--tc-gradient) !important;
+    background-attachment: fixed !important;
+}
+
+
+/* ===== Tabel data: ukuran & kerapatan disesuaikan untuk Poppins =====
+   Poppins lebih lebar dari font bawaan, jadi teks tabel 13px (selaras desain yang
+   memakai teks kecil) dan jarak samping sel dirapatkan agar kolom tidak patah. */
+.tc-data-table { font-size: 0.8125rem !important; }
+.tc-data-table th, .tc-data-table td { padding-left: 0.875rem !important; padding-right: 0.875rem !important; }
+.tc-data-table th:first-child, .tc-data-table td:first-child { padding-left: 1.25rem !important; }
+.tc-data-table th:last-child,  .tc-data-table td:last-child  { padding-right: 1.25rem !important; }
+
+/* Baris pertama kolom pertama (mis. "LP-083 · Perundungan") tidak boleh patah */
+.tc-data-table tbody td:first-child p:first-child { white-space: nowrap; }
