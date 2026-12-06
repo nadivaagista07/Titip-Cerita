@@ -4,14 +4,20 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>TitipCerita Admin Dashboard</title>
+    <!-- Penjaga login: belum masuk -> ke halaman login -->
+    <script>try{if(sessionStorage.getItem('tc-auth')!=='1'){sessionStorage.setItem('tc-next',(location.pathname.split('/').pop()||'index.html')+location.hash);location.replace('login.html');}}catch(e){}</script>
     <!-- Panggil Tailwind CSS lewat CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Panggil Font Mooxy -->
+    <!-- Font Poppins (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <!-- Panggil Ikon (Lucide) -->
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="bg-white font-sans text-gray-900 flex">
+<body class="bg-white font-sans text-gray-900 flex" data-page="dashboard">
 
     <!-- SIDEBAR -->
     <aside class="w-64 h-screen bg-[#F3F4F6] border-r border-gray-200 flex flex-col justify-between p-4 fixed left-0 top-0">
@@ -64,7 +70,7 @@
                 <div class="flex items-center gap-3 border border-gray-300 rounded-full px-4 py-1.5">
                     <i data-lucide="user-circle" class="w-6 h-6 text-gray-500"></i>
                     <div>
-                        <p class="text-sm font-semibold leading-none">Rani Putri</p>
+                        <p class="text-sm font-semibold leading-none" data-user-name>Rani Putri</p>
                         <p class="text-xs text-gray-500 mt-0.5">Admin</p>
                     </div>
                 </div>
@@ -73,7 +79,7 @@
 
         <!-- Sapaan -->
         <div class="mb-8">
-            <h1 class="text-2xl font-bold flex items-center gap-2">Selamat Pagi, Rani 👋</h1>
+            <h1 class="text-2xl font-bold flex items-center gap-2"><span>Selamat Pagi, <span data-user-first>Rani</span> 👋</span></h1>
             <p class="text-gray-500 mt-1">Berikut yang perlu ditangani hari ini.</p>
         </div>
 
@@ -92,22 +98,22 @@
                     <div class="grid grid-cols-3 gap-4">
                         <div class="border border-gray-200 rounded-xl p-4">
                             <p class="text-sm text-gray-500">Verifikasi Buddy</p>
-                            <p class="text-4xl font-bold mt-2">12</p>
+                            <p class="text-4xl font-bold mt-2" data-dash="verif">4</p>
                         </div>
                         <div class="border border-gray-200 rounded-xl p-4">
                             <p class="text-sm text-gray-500">Laporan Terbuka</p>
                             <div class="flex items-end justify-between mt-2">
-                                <span class="text-4xl font-bold">5</span>
-                                <span class="flex items-center text-xs font-medium px-2 py-1 rounded-md bg-red-50 text-red-600">
+                                <span class="text-4xl font-bold" data-dash="lap">5</span>
+                                <span data-dash="lap-trend" class="flex items-center text-xs font-medium px-2 py-1 rounded-md bg-red-50 text-red-600">
                                     <i data-lucide="trending-up" class="w-3 h-3 mr-1"></i> +30%
                                 </span>
                             </div>
                         </div>
                         <div class="border border-gray-200 rounded-xl p-4">
-                            <p class="text-sm text-gray-500">Kasus Aktif</p>
+                            <p class="text-sm text-gray-500 cursor-help" title="Kasus keselamatan yang masih ditangani: laporan berstatus Dialihkan dan pengguna dengan kasus keselamatan aktif.">Kasus Aktif</p>
                             <div class="flex items-end justify-between mt-2">
-                                <span class="text-4xl font-bold">2</span>
-                                <span class="flex items-center text-xs font-medium px-2 py-1 rounded-md bg-green-50 text-green-600">
+                                <span class="text-4xl font-bold" data-dash="kasus">2</span>
+                                <span data-dash="kasus-trend" class="flex items-center text-xs font-medium px-2 py-1 rounded-md bg-green-50 text-green-600">
                                     <i data-lucide="trending-down" class="w-3 h-3 mr-1"></i> -70%
                                 </span>
                             </div>
@@ -119,20 +125,7 @@
                 <div class="bg-white border border-gray-200 rounded-2xl p-6">
                     <h3 class="text-lg font-semibold">Prioritas tindak lanjut</h3>
                     <p class="text-sm text-gray-500 mb-6">Urutan kerja berdasarkan kebutuhan penanganan.</p>
-                    <div class="border-b border-gray-100 pb-6 mb-6">
-                        <span class="bg-red-50 text-red-600 text-xs font-semibold px-2.5 py-1 rounded-md">Prioritas tinggi</span>
-                        <h4 class="font-semibold text-lg mt-3">Tindak lanjut eskalasi keselamatan</h4>
-                        <p class="text-sm text-gray-500 mt-1">KD-014 - U-1042 - 10.12 WIB - Raka</p>
-                        <p class="text-sm text-gray-700 mt-2">Rujukan profesional belum dikonfirmasi.</p>
-                        <button class="mt-4 px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-50">Buka kasus darurat →</button>
-                    </div>
-                    <div>
-                        <span class="bg-blue-50 text-blue-600 text-xs font-semibold px-2.5 py-1 rounded-md">Investigasi</span>
-                        <h4 class="font-semibold text-lg mt-3">Tinjau laporan perundungan</h4>
-                        <p class="text-sm text-gray-500 mt-1">LP-083 - Komentar komunitas - 09.48 WIB - Dina</p>
-                        <p class="text-sm text-gray-700 mt-2">Ringkasan konten tersedia; bukan percakapan pribadi.</p>
-                        <button class="mt-4 px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-50">Buka moderasi →</button>
-                    </div>
+                    <div id="dash-priority" aria-live="polite"></div>
                 </div>
             </div>
 
@@ -141,39 +134,40 @@
                 <div class="bg-white border border-gray-200 rounded-2xl p-6">
                     <h3 class="text-lg font-semibold">Jadwal hari ini</h3>
                     <p class="text-sm text-gray-500 mb-4">18 Oktober 2026 · 5 booking</p>
-                    <table class="w-full text-sm text-left">
-                        <thead class="border-b border-gray-200 text-gray-600">
+                    <table class="w-full text-sm text-left border-separate border-spacing-0">
+                        <thead class="text-gray-600">
                             <tr>
-                                <th class="font-semibold pb-3">Waktu</th>
-                                <th class="font-semibold pb-3">ID Pengguna</th>
-                                <th class="font-semibold pb-3">Buddy</th>
+                                <th class="font-semibold px-3 pb-3 border-b border-gray-200">Waktu</th>
+                                <th class="font-semibold px-3 pb-3 border-b border-gray-200">ID Pengguna</th>
+                                <th class="font-semibold px-3 pb-3 border-b border-gray-200">Buddy</th>
                             </tr>
                         </thead>
                         <tbody>
-                            <tr class="border-b border-gray-100 bg-[#E6F4EA]">
-                                <td class="py-2 font-medium">11.00</td>
-                                <td class="py-2">ID 0005</td>
-                                <td class="py-2">Amara Nadin</td>
-                            </tr>
-                            <tr class="border-b border-gray-100">
-                                <td class="py-2 font-medium">12.30</td>
-                                <td class="py-2">ID 0035</td>
-                                <td class="py-2">Ella Susilo</td>
-                            </tr>
-                            <tr class="border-b border-gray-100">
-                                <td class="py-2 font-medium">13.00</td>
-                                <td class="py-2">ID 0043</td>
-                                <td class="py-2">Ahmad Fatih</td>
-                            </tr>
-                            <tr class="border-b border-gray-100">
-                                <td class="py-2 font-medium">14.00</td>
-                                <td class="py-2">ID 0062</td>
-                                <td class="py-2">Clara Sylfa</td>
+                            <tr aria-hidden="true"><td colspan="3" class="h-2 p-0"></td></tr>
+                            <tr>
+                                <td class="px-3 py-2.5 font-medium bg-[#E6F4EA] rounded-l-xl">11.00</td>
+                                <td class="px-3 py-2.5 bg-[#E6F4EA]">ID 0005</td>
+                                <td class="px-3 py-2.5 bg-[#E6F4EA] rounded-r-xl">Amara Nadin</td>
                             </tr>
                             <tr>
-                                <td class="py-2 font-medium">14.30</td>
-                                <td class="py-2">ID 0021</td>
-                                <td class="py-2">Ella Susilo</td>
+                                <td class="px-3 py-2.5 font-medium border-b border-gray-100">12.30</td>
+                                <td class="px-3 py-2.5 border-b border-gray-100">ID 0035</td>
+                                <td class="px-3 py-2.5 border-b border-gray-100">Ella Susilo</td>
+                            </tr>
+                            <tr>
+                                <td class="px-3 py-2.5 font-medium border-b border-gray-100">13.00</td>
+                                <td class="px-3 py-2.5 border-b border-gray-100">ID 0043</td>
+                                <td class="px-3 py-2.5 border-b border-gray-100">Ahmad Fatih</td>
+                            </tr>
+                            <tr>
+                                <td class="px-3 py-2.5 font-medium border-b border-gray-100">14.00</td>
+                                <td class="px-3 py-2.5 border-b border-gray-100">ID 0062</td>
+                                <td class="px-3 py-2.5 border-b border-gray-100">Clara Syifa</td>
+                            </tr>
+                            <tr>
+                                <td class="px-3 py-2.5 font-medium">14.30</td>
+                                <td class="px-3 py-2.5">ID 0021</td>
+                                <td class="px-3 py-2.5">Ella Susilo</td>
                             </tr>
                         </tbody>
                     </table>
@@ -186,5 +180,6 @@
     <script>
         lucide.createIcons();
     </script>
+    <script src="app.js"></script>
 </body>
 </html>
