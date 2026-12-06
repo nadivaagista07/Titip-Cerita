@@ -4,11 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Pengguna - TitipCerita Admin</title>
+    <!-- Penjaga login: belum masuk -> ke halaman login -->
+    <script>try{if(sessionStorage.getItem('tc-auth')!=='1'){sessionStorage.setItem('tc-next',(location.pathname.split('/').pop()||'index.html')+location.hash);location.replace('login.html');}}catch(e){}</script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Poppins (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="bg-white font-sans text-gray-900 flex">
+<body class="bg-white font-sans text-gray-900 flex" data-page="kelola">
 
     <!-- SIDEBAR -->
     <aside class="w-64 h-screen bg-[#F3F4F6] border-r border-gray-200 flex flex-col justify-between p-4 fixed left-0 top-0">
@@ -62,7 +68,7 @@
                 <div class="flex items-center gap-3 border border-gray-300 rounded-full px-4 py-1.5">
                     <i data-lucide="user-circle" class="w-6 h-6 text-gray-500"></i>
                     <div>
-                        <p class="text-sm font-semibold leading-none">Rani Putri</p>
+                        <p class="text-sm font-semibold leading-none" data-user-name>Rani Putri</p>
                         <p class="text-xs text-gray-500 mt-0.5">Admin</p>
                     </div>
                 </div>
@@ -76,11 +82,11 @@
         </div>
 
         <!-- Filter Tab -->
-        <div class="flex gap-3 mb-6">
-            <button class="px-4 py-2 bg-[#E6F4EA] text-[#166534] font-medium text-sm rounded-lg border border-[#b2dfcc]">Semua Peran</button>
-            <button class="px-4 py-2 bg-white text-gray-600 font-medium text-sm rounded-lg border border-gray-300 hover:bg-gray-50">Semua Status</button>
-            <button class="px-4 py-2 bg-white text-gray-600 font-medium text-sm rounded-lg border border-gray-300 hover:bg-gray-50">Usia & Izin</button>
-            <button class="px-4 py-2 bg-white text-gray-600 font-medium text-sm rounded-lg border border-gray-300 hover:bg-gray-50">Terbaru</button>
+        <div class="flex gap-3 mb-6" data-chip-group>
+            <button data-key="peran" data-options="Semua Peran=*;Pengguna=pengguna;Buddy=buddy" data-default="0" class="px-4 py-2 bg-[#E6F4EA] text-[#166534] font-medium text-sm rounded-lg border border-[#b2dfcc]">Semua Peran</button>
+            <button data-key="status" data-options="Semua Status=*;Aktif=aktif;Menunggu izin=menunggu-izin;Dibatasi=dibatasi" data-default="0" class="px-4 py-2 bg-white text-gray-600 font-medium text-sm rounded-lg border border-gray-300 hover:bg-gray-50">Semua Status</button>
+            <button data-key="usia" data-options="Semua usia=*;18+=dewasa;17 tahun · perlu izin=remaja" data-default="0" class="px-4 py-2 bg-white text-gray-600 font-medium text-sm rounded-lg border border-gray-300 hover:bg-gray-50">Usia & Izin</button>
+            <button data-key="sort" data-options="Terbaru=desc;Terlama=asc" data-default="-1" class="px-4 py-2 bg-white text-gray-600 font-medium text-sm rounded-lg border border-gray-300 hover:bg-gray-50">Terbaru</button>
         </div>
 
         <!-- Grid Layout (Kiri Tabel, Kanan Detail) -->
@@ -99,74 +105,7 @@
                                 <th class="px-6 py-4 text-right font-semibold text-gray-700">Aksi</th>
                             </tr>
                         </thead>
-                        <tbody>
-                            <!-- Baris Aktif (Warna Hijau Muda) -->
-                            <tr class="border-b border-gray-100 bg-[#F0FDF4]">
-                                <td class="px-6 py-4">
-                                    <p class="font-semibold text-gray-900">Alya <span class="text-gray-500 text-xs font-normal">· U-1042</span></p>
-                                </td>
-                                <td class="px-4 py-4">
-                                    <p class="text-gray-900">Pengguna</p>
-                                    <p class="text-gray-500 text-xs mt-1">21 tahun</p>
-                                </td>
-                                <td class="px-4 py-4">
-                                    <p class="text-gray-900">18+ · Disetujui</p>
-                                </td>
-                                <td class="px-4 py-4 text-gray-900">Aktif</td>
-                                <td class="px-6 py-4 text-right">
-                                    <a href="#" class="font-semibold text-gray-900 hover:underline">Lihat →</a>
-                                </td>
-                            </tr>
-                            <!-- Baris Biasa -->
-                            <tr class="border-b border-gray-100 hover:bg-gray-50">
-                                <td class="px-6 py-4">
-                                    <p class="font-semibold text-gray-900">Nara <span class="text-gray-500 text-xs font-normal">· U-1036</span></p>
-                                </td>
-                                <td class="px-4 py-4">
-                                    <p class="text-gray-900">Buddy</p>
-                                    <p class="text-gray-500 text-xs mt-1">23 tahun</p>
-                                </td>
-                                <td class="px-4 py-4">
-                                    <p class="text-gray-900">18+ · Terverifikasi</p>
-                                </td>
-                                <td class="px-4 py-4 text-gray-900">Aktif</td>
-                                <td class="px-6 py-4 text-right">
-                                    <a href="#" class="font-semibold text-gray-900 hover:underline">Lihat →</a>
-                                </td>
-                            </tr>
-                            <tr class="border-b border-gray-100 hover:bg-gray-50">
-                                <td class="px-6 py-4">
-                                    <p class="font-semibold text-gray-900">Fikri <span class="text-gray-500 text-xs font-normal">· U-1051</span></p>
-                                </td>
-                                <td class="px-4 py-4">
-                                    <p class="text-gray-900">Pengguna</p>
-                                    <p class="text-gray-500 text-xs mt-1">17 tahun</p>
-                                </td>
-                                <td class="px-4 py-4">
-                                    <p class="text-gray-900">Izin orang tua belum valid</p>
-                                </td>
-                                <td class="px-4 py-4 text-gray-900">Menunggu izin</td>
-                                <td class="px-6 py-4 text-right">
-                                    <a href="#" class="font-semibold text-gray-900 hover:underline">Lihat →</a>
-                                </td>
-                            </tr>
-                            <tr class="border-b border-gray-100 hover:bg-gray-50">
-                                <td class="px-6 py-4">
-                                    <p class="font-semibold text-gray-900">Reno <span class="text-gray-500 text-xs font-normal">· U-1027</span></p>
-                                </td>
-                                <td class="px-4 py-4">
-                                    <p class="text-gray-900">Pengguna</p>
-                                    <p class="text-gray-500 text-xs mt-1">22 tahun</p>
-                                </td>
-                                <td class="px-4 py-4">
-                                    <p class="text-gray-900">18+ · Disetujui</p>
-                                </td>
-                                <td class="px-4 py-4 text-gray-900">Aktif</td>
-                                <td class="px-6 py-4 text-right">
-                                    <a href="#" class="font-semibold text-gray-900 hover:underline">Lihat →</a>
-                                </td>
-                            </tr>
-                        </tbody>
+                        <tbody></tbody>
                     </table>
                     
                     <!-- Pagination -->
@@ -180,68 +119,18 @@
                 </div>
             </div>
 
-            <!-- Kolom Kanan (Panel Detail) -->
+            <!-- Kolom Kanan (Panel Detail, dirender oleh app.js) -->
             <div class="lg:col-span-1">
-                <div class="bg-white border border-gray-200 rounded-2xl p-6">
-                    
-                    <!-- Header Detail -->
-                    <div class="flex items-center gap-3 mb-4">
-                        <h3 class="text-xl font-bold">Alya</h3>
-                        <span class="text-sm text-gray-500">U-1042</span>
-                    </div>
-                    <span class="inline-block bg-[#EEF2FF] text-[#3730A3] text-xs font-semibold px-3 py-1.5 rounded-md mb-6">Akun aktif</span>
-
-                    <!-- List Info -->
-                    <div class="space-y-4 text-sm mb-6">
-                        <div class="flex">
-                            <span class="w-24 text-gray-500">Peran</span>
-                            <span class="font-medium">Pengguna</span>
-                        </div>
-                        <div class="flex">
-                            <span class="w-24 text-gray-500">Usia</span>
-                            <span class="font-medium">22 tahun</span>
-                        </div>
-                        <div class="flex">
-                            <span class="w-24 text-gray-500">Kontak</span>
-                            <span class="font-medium text-gray-500">al***@email.com</span>
-                        </div>
-                        <div class="flex items-start">
-                            <span class="w-24 text-gray-500">Izin orang tua</span>
-                            <span class="font-medium">Tidak diwajibkan (Usia 18+)</span>
-                        </div>
-                        <div class="flex">
-                            <span class="w-24 text-gray-500">Kebijakan</span>
-                            <span class="font-medium">Disetujui 2 Okt 2026</span>
-                        </div>
-                    </div>
-
-                    <!-- Kotak Peringatan (Merah Muda) -->
-                    <div class="bg-[#FEF2F2] border border-[#FECACA] rounded-xl p-5 mb-6">
-                        <h4 class="font-bold text-gray-900 mb-2">Kasus keselamatan tersembunyi</h4>
-                        <p class="text-sm text-gray-700 leading-relaxed">
-                            Pengguna memerlukan bantuan. Jangan membatasi akun hanya karena pengguna memerlukan dukungan. Kasus ditangani oleh Laras BD-030.
-                        </p>
-                    </div>
-
-                    <!-- Tombol Aksi -->
-                    <div class="space-y-3">
-                        <button class="w-full flex items-center justify-center gap-2 border border-gray-300 text-gray-800 font-medium py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
-                            Lihat Kasus <i data-lucide="external-link" class="w-4 h-4 text-gray-500"></i>
-                        </button>
-                        <div class="flex gap-3">
-                            <button class="flex-1 border border-gray-300 text-gray-800 font-semibold py-2.5 rounded-lg hover:bg-gray-50 transition-colors">Batal</button>
-                            <button class="flex-1 bg-[#A5B4FC] text-gray-900 font-semibold py-2.5 rounded-lg hover:bg-[#818CF8] transition-colors">Tinjau Tindakan</button>
-                        </div>
-                    </div>
-
-                </div>
+                <div id="detail-panel" aria-live="polite"></div>
             </div>
 
         </div>
+
     </main>
 
     <script>
         lucide.createIcons();
     </script>
+    <script src="app.js"></script>
 </body>
 </html>
