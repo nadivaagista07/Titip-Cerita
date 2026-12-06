@@ -4,11 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Keluar - TitipCerita Admin</title>
+    <!-- Penjaga login: belum masuk -> ke halaman login -->
+    <script>try{if(sessionStorage.getItem('tc-auth')!=='1'){location.replace('login.html');}}catch(e){}</script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Poppins (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="bg-[#F3F4F6] font-sans text-gray-900 flex items-center justify-center min-h-screen">
+<body class="bg-[#DDE5F8] font-sans text-gray-900 flex items-center justify-center min-h-screen" data-page="keluar">
 
     <!-- Kotak Konfirmasi di Tengah Layar -->
     <div class="bg-white border border-gray-200 rounded-2xl p-8 max-w-md w-full mx-4 shadow-sm text-center">
@@ -29,8 +35,8 @@
             <a href="index.html" class="flex-1 border border-gray-300 text-gray-700 font-semibold py-2.5 rounded-lg hover:bg-gray-50 transition-colors">
                 Batal
             </a>
-            <!-- Tombol Keluar (Nanti bisa diarahkan ke halaman login, sementara ke index dulu) -->
-            <a href="index.html" class="flex-1 bg-red-500 text-white font-semibold py-2.5 rounded-lg hover:bg-red-600 transition-colors">
+            <!-- Tombol Keluar (Kembali ke halaman Login) -->
+            <a href="login.html" data-logout class="flex-1 bg-red-500 text-white font-semibold py-2.5 rounded-lg hover:bg-red-600 transition-colors">
                 Ya, Keluar
             </a>
         </div>
@@ -40,5 +46,6 @@
     <script>
         lucide.createIcons();
     </script>
+    <script src="app.js"></script>
 </body>
 </html>
