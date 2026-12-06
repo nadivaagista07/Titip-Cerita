@@ -4,11 +4,17 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Pengaturan - TitipCerita Admin</title>
+    <!-- Penjaga login: belum masuk -> ke halaman login -->
+    <script>try{if(sessionStorage.getItem('tc-auth')!=='1'){sessionStorage.setItem('tc-next',(location.pathname.split('/').pop()||'index.html')+location.hash);location.replace('login.html');}}catch(e){}</script>
     <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Poppins (Google Fonts) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="bg-white font-sans text-gray-900 flex">
+<body class="bg-white font-sans text-gray-900 flex" data-page="pengaturan">
 
     <!-- SIDEBAR -->
     <aside class="w-64 h-screen bg-[#F3F4F6] border-r border-gray-200 flex flex-col justify-between p-4 fixed left-0 top-0">
@@ -62,7 +68,7 @@
                 <div class="flex items-center gap-3 border border-gray-300 rounded-full px-4 py-1.5">
                     <i data-lucide="user-circle" class="w-6 h-6 text-gray-500"></i>
                     <div>
-                        <p class="text-sm font-semibold leading-none">Rani Putri</p>
+                        <p class="text-sm font-semibold leading-none" data-user-name>Rani Putri</p>
                         <p class="text-xs text-gray-500 mt-0.5">Admin</p>
                     </div>
                 </div>
@@ -86,34 +92,36 @@
                     
                     <div class="space-y-5">
                         <div class="flex items-center gap-6">
-                            <div class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center border border-gray-200">
+                            <div id="avatar-preview" class="w-20 h-20 bg-gray-100 rounded-full flex items-center justify-center border border-gray-200 overflow-hidden">
                                 <i data-lucide="user" class="w-10 h-10 text-gray-400"></i>
                             </div>
                             <div>
-                                <button class="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-50 mb-2">Ubah Foto</button>
+                                <button type="button" data-act="pick-photo" class="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium hover:bg-gray-50 mb-2">Ubah Foto</button>
                                 <p class="text-xs text-gray-500">Format JPG atau PNG. Maksimal 2MB.</p>
+                                <p id="photo-err" class="text-xs text-red-600 mt-1" role="alert"></p>
+                                <input type="file" id="p-foto" accept="image/png,image/jpeg" class="hidden" aria-label="Pilih foto profil">
                             </div>
                         </div>
                         
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Nama Lengkap</label>
-                            <input type="text" value="Rani Putri" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:outline-none focus:border-[#A5B4FC] focus:ring-1 focus:ring-[#A5B4FC]">
+                            <label for="p-nama" class="block text-sm font-medium text-gray-700 mb-1.5">Nama Lengkap</label>
+                            <input id="p-nama" type="text" value="Rani Putri" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:outline-none focus:border-[#A5B4FC] focus:ring-1 focus:ring-[#A5B4FC]">
                         </div>
                         
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Alamat Email</label>
-                            <input type="email" value="rani.putri@titipcerita.com" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:outline-none focus:border-[#A5B4FC] focus:ring-1 focus:ring-[#A5B4FC]">
+                            <label for="p-email" class="block text-sm font-medium text-gray-700 mb-1.5">Alamat Email</label>
+                            <input id="p-email" type="email" value="rani.putri@titipcerita.com" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:outline-none focus:border-[#A5B4FC] focus:ring-1 focus:ring-[#A5B4FC]">
                         </div>
                         
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Nomor Telepon</label>
-                            <input type="tel" value="+62 812 3456 7890" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:outline-none focus:border-[#A5B4FC] focus:ring-1 focus:ring-[#A5B4FC]">
+                            <label for="p-telp" class="block text-sm font-medium text-gray-700 mb-1.5">Nomor Telepon</label>
+                            <input id="p-telp" type="tel" value="+62 812 3456 7890" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:outline-none focus:border-[#A5B4FC] focus:ring-1 focus:ring-[#A5B4FC]">
                         </div>
                     </div>
 
                     <div class="mt-8 pt-6 border-t border-gray-100 flex gap-3">
-                        <button class="bg-[#A5B4FC] text-gray-900 font-semibold py-2.5 px-6 rounded-lg hover:bg-[#818CF8] transition-colors">Simpan Perubahan</button>
-                        <button class="border border-gray-300 text-gray-700 font-semibold py-2.5 px-6 rounded-lg hover:bg-gray-50 transition-colors">Batal</button>
+                        <button type="button" data-act="save-profile" class="bg-[#A5B4FC] text-gray-900 font-semibold py-2.5 px-6 rounded-lg hover:bg-[#818CF8] transition-colors">Simpan Perubahan</button>
+                        <button type="button" data-reset-inputs class="border border-gray-300 text-gray-700 font-semibold py-2.5 px-6 rounded-lg hover:bg-gray-50 transition-colors">Batal</button>
                     </div>
                 </div>
 
@@ -124,34 +132,34 @@
                     
                     <div class="space-y-5">
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Kata Sandi Saat Ini</label>
-                            <input type="password" placeholder="••••••••" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:outline-none focus:border-[#A5B4FC] focus:ring-1 focus:ring-[#A5B4FC]">
+                            <label for="s-lama" class="block text-sm font-medium text-gray-700 mb-1.5">Kata Sandi Saat Ini</label>
+                            <input id="s-lama" type="password" placeholder="••••••••" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:outline-none focus:border-[#A5B4FC] focus:ring-1 focus:ring-[#A5B4FC]">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Kata Sandi Baru</label>
-                            <input type="password" placeholder="Minimal 8 karakter" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:outline-none focus:border-[#A5B4FC] focus:ring-1 focus:ring-[#A5B4FC]">
+                            <label for="s-baru" class="block text-sm font-medium text-gray-700 mb-1.5">Kata Sandi Baru</label>
+                            <input id="s-baru" type="password" placeholder="Minimal 8 karakter" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:outline-none focus:border-[#A5B4FC] focus:ring-1 focus:ring-[#A5B4FC]">
                         </div>
                         <div>
-                            <label class="block text-sm font-medium text-gray-700 mb-1.5">Konfirmasi Kata Sandi Baru</label>
-                            <input type="password" placeholder="Ulangi kata sandi baru" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:outline-none focus:border-[#A5B4FC] focus:ring-1 focus:ring-[#A5B4FC]">
+                            <label for="s-konfirmasi" class="block text-sm font-medium text-gray-700 mb-1.5">Konfirmasi Kata Sandi Baru</label>
+                            <input id="s-konfirmasi" type="password" placeholder="Ulangi kata sandi baru" class="w-full border border-gray-300 rounded-lg p-2.5 text-sm focus:outline-none focus:border-[#A5B4FC] focus:ring-1 focus:ring-[#A5B4FC]">
                         </div>
                     </div>
                     
                     <div class="mt-6">
-                        <button class="border border-gray-300 text-gray-700 font-semibold py-2.5 px-6 rounded-lg hover:bg-gray-50 transition-colors">Perbarui Kata Sandi</button>
+                        <button type="button" data-act="save-password" class="border border-gray-300 text-gray-700 font-semibold py-2.5 px-6 rounded-lg hover:bg-gray-50 transition-colors">Perbarui Kata Sandi</button>
                     </div>
                 </div>
             </div>
 
             <!-- Kolom Kanan (Preferensi Notifikasi) -->
-            <div class="lg:col-span-1">
+            <div class="lg:col-span-1 space-y-6">
                 <div class="bg-white border border-gray-200 rounded-2xl p-6">
                     <h3 class="text-lg font-bold mb-1">Notifikasi</h3>
                     <p class="text-sm text-gray-500 mb-6 pb-4 border-b border-gray-100">Atur notifikasi apa saja yang ingin Anda terima.</p>
                     
                     <div class="space-y-5">
                         <label class="flex items-start gap-3 cursor-pointer">
-                            <input type="checkbox" checked class="mt-1 w-4 h-4 text-[#A5B4FC] rounded border-gray-300 focus:ring-[#A5B4FC]">
+                            <input type="checkbox" data-pref="laporan" checked class="mt-1 w-4 h-4 text-[#A5B4FC] rounded border-gray-300 focus:ring-[#A5B4FC]">
                             <div>
                                 <span class="block text-sm font-medium text-gray-900">Laporan Kasus Baru</span>
                                 <span class="block text-xs text-gray-500 mt-1">Terima email saat ada laporan yang perlu ditinjau.</span>
@@ -159,7 +167,7 @@
                         </label>
                         
                         <label class="flex items-start gap-3 cursor-pointer">
-                            <input type="checkbox" checked class="mt-1 w-4 h-4 text-[#A5B4FC] rounded border-gray-300 focus:ring-[#A5B4FC]">
+                            <input type="checkbox" data-pref="verifikasi" checked class="mt-1 w-4 h-4 text-[#A5B4FC] rounded border-gray-300 focus:ring-[#A5B4FC]">
                             <div>
                                 <span class="block text-sm font-medium text-gray-900">Verifikasi Buddy</span>
                                 <span class="block text-xs text-gray-500 mt-1">Pemberitahuan jika ada calon buddy baru yang mendaftar.</span>
@@ -167,7 +175,7 @@
                         </label>
 
                         <label class="flex items-start gap-3 cursor-pointer">
-                            <input type="checkbox" class="mt-1 w-4 h-4 text-[#A5B4FC] rounded border-gray-300 focus:ring-[#A5B4FC]">
+                            <input type="checkbox" data-pref="jadwal" class="mt-1 w-4 h-4 text-[#A5B4FC] rounded border-gray-300 focus:ring-[#A5B4FC]">
                             <div>
                                 <span class="block text-sm font-medium text-gray-900">Pengingat Jadwal</span>
                                 <span class="block text-xs text-gray-500 mt-1">Pengingat 15 menit sebelum sesi konseling dimulai.</span>
@@ -175,7 +183,7 @@
                         </label>
 
                         <label class="flex items-start gap-3 cursor-pointer">
-                            <input type="checkbox" class="mt-1 w-4 h-4 text-[#A5B4FC] rounded border-gray-300 focus:ring-[#A5B4FC]">
+                            <input type="checkbox" data-pref="sistem" class="mt-1 w-4 h-4 text-[#A5B4FC] rounded border-gray-300 focus:ring-[#A5B4FC]">
                             <div>
                                 <span class="block text-sm font-medium text-gray-900">Update Sistem</span>
                                 <span class="block text-xs text-gray-500 mt-1">Informasi terkait pemeliharaan atau fitur baru.</span>
@@ -184,8 +192,15 @@
                     </div>
 
                     <div class="mt-8">
-                        <button class="w-full bg-[#A5B4FC] text-gray-900 font-semibold py-2.5 rounded-lg hover:bg-[#818CF8] transition-colors">Simpan Preferensi</button>
+                        <button type="button" data-act="save-prefs" class="w-full bg-[#A5B4FC] text-gray-900 font-semibold py-2.5 rounded-lg hover:bg-[#818CF8] transition-colors">Simpan Preferensi</button>
                     </div>
+                </div>
+
+                <!-- Data Demo -->
+                <div class="bg-white border border-gray-200 rounded-2xl p-6">
+                    <h3 class="text-lg font-bold mb-1">Data Demo</h3>
+                    <p class="text-sm text-gray-500 mb-4">Keputusan yang kamu buat di halaman lain (setujui, tolak, refund, dan seterusnya) tersimpan sementara di tab ini. Reset untuk kembali ke data awal.</p>
+                    <button type="button" data-reset-demo class="w-full border border-gray-300 text-gray-700 font-semibold py-2.5 rounded-lg hover:bg-gray-50 transition-colors">Reset data demo</button>
                 </div>
             </div>
 
@@ -195,5 +210,6 @@
     <script>
         lucide.createIcons();
     </script>
+    <script src="app.js"></script>
 </body>
 </html>
