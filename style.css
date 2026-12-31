@@ -37,14 +37,14 @@ body[data-page]:not([data-page="login"]):not([data-page="keluar"]) > main {
 }
 
 
-/* ===== Gradasi pastel lembut (palet TitipCerita) =====
+/* ===== Gradasi pastel lembut (palet SapaSebaya) =====
    Satu definisi dipakai di sidebar dan halaman login, jadi cukup ubah di sini. */
-:root { --tc-gradient: linear-gradient(180deg, #DDE5F8 0%, #E3F2EC 100%); }
+:root { --ss-gradient: linear-gradient(180deg, #DDE5F8 0%, #E3F2EC 100%); }
 
 /* ===== Sidebar =====
    Semua teks memakai navy penuh (#1E293B) agar kontras aman di atas gradasi. */
 aside {
-    background: var(--tc-gradient) !important;
+    background: var(--ss-gradient) !important;
     border-right-color: rgba(30, 41, 59, 0.10) !important;
 }
 aside h1, aside p, aside a, aside svg, aside i { color: #1E293B !important; }
@@ -73,7 +73,7 @@ aside input::placeholder { color: rgba(30, 41, 59, 0.65) !important; }
 body[data-page="login"],
 body[data-page="keluar"] {
     background-color: #DDE5F8 !important;
-    background-image: var(--tc-gradient) !important;
+    background-image: var(--ss-gradient) !important;
     background-attachment: fixed !important;
 }
 
@@ -81,10 +81,10 @@ body[data-page="keluar"] {
 /* ===== Tabel data: ukuran & kerapatan disesuaikan untuk Poppins =====
    Poppins lebih lebar dari font bawaan, jadi teks tabel 13px (selaras desain yang
    memakai teks kecil) dan jarak samping sel dirapatkan agar kolom tidak patah. */
-.tc-data-table { font-size: 0.8125rem !important; }
-.tc-data-table th, .tc-data-table td { padding-left: 0.875rem !important; padding-right: 0.875rem !important; }
-.tc-data-table th:first-child, .tc-data-table td:first-child { padding-left: 1.25rem !important; }
-.tc-data-table th:last-child,  .tc-data-table td:last-child  { padding-right: 1.25rem !important; }
+.ss-data-table { font-size: 0.8125rem !important; }
+.ss-data-table th, .ss-data-table td { padding-left: 0.875rem !important; padding-right: 0.875rem !important; }
+.ss-data-table th:first-child, .ss-data-table td:first-child { padding-left: 1.25rem !important; }
+.ss-data-table th:last-child,  .ss-data-table td:last-child  { padding-right: 1.25rem !important; }
 
 /* Baris pertama kolom pertama (mis. "LP-083 · Perundungan") tidak boleh patah */
-.tc-data-table tbody td:first-child p:first-child { white-space: nowrap; }
+.ss-data-table tbody td:first-child p:first-child { white-space: nowrap; }
