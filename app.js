@@ -1,5 +1,5 @@
 /* =====================================================================
-   TitipCerita Admin - app.js (dipakai semua halaman)
+   SapaSebaya Admin - app.js (dipakai semua halaman)
    Bagian: 1) utilitas  2) toast & modal  3) data/panel tiap halaman
            4) mesin tabel (filter, pilih baris, panel)  5) pengaturan
    Data hanya demo (disimpan di sessionStorage, hilang saat tab ditutup).
@@ -14,7 +14,7 @@ const pad = n => String(n).padStart(2, '0');
 const now = () => { const d = new Date(); return `18 Okt · ${pad(d.getHours())}.${pad(d.getMinutes())}`; };
 const rp  = n => 'Rp' + String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '.');
 const icons = () => { if (window.lucide) window.lucide.createIcons(); };
-const STORE = 'tc-demo-v1:';
+const STORE = 'ss-demo-v1:';
 
 const ACTIVE   = ['bg-[#E6F4EA]', 'text-[#166534]', 'border-[#b2dfcc]'];
 const INACTIVE = ['bg-white', 'text-gray-600', 'border-gray-300', 'hover:bg-gray-50'];
@@ -492,7 +492,7 @@ function initTablePage(name) {
     const panelEl = $('#detail-panel');
     if (!tbody || !panelEl) return;
 
-    tbody.closest('table').classList.add('tc-data-table');
+    tbody.closest('table').classList.add('ss-data-table');
     const ctx = { panelEl, toast };
     const cfg = PAGES[name](ctx);
     const KEY = STORE + name;
@@ -712,7 +712,7 @@ function initTablePage(name) {
     if (prevBtn) prevBtn.addEventListener('click', () => { if (page > 1) goPage(page - 1); });
     if (nextBtn) nextBtn.addEventListener('click', () => goPage(page + 1));
 
-    window.__tcGoto = reveal;
+    window.__ssGoto = reveal;
     window.addEventListener('hashchange', () => { const h = decodeURIComponent(location.hash.slice(1)); if (h) reveal(h); });
 
     refresh();
@@ -724,10 +724,10 @@ function initTablePage(name) {
 const CUR = location.pathname.split('/').pop() || 'index.html';
 function navigate(href) {
     const [file, hash] = href.split('#');
-    if (file === CUR && hash && window.__tcGoto) window.__tcGoto(decodeURIComponent(hash));
+    if (file === CUR && hash && window.__ssGoto) window.__ssGoto(decodeURIComponent(hash));
     else location.href = href;
 }
-const DEMO_EMAIL = 'admin@titipcerita.com';
+const DEMO_EMAIL = 'admin@sapasebaya.com';
 const DEMO_PASS  = '12345678';
 const readJSON = (k, d) => { try { const v = JSON.parse(sessionStorage.getItem(STORE + k)); return v ?? d; } catch (e) { return d; } };
 const currentPass = () => readJSON('pw', DEMO_PASS);
@@ -975,7 +975,7 @@ function initSettings() {
         const digits = telp.value.replace(/\D/g, '');
         const ok = checkAll([
             [nama,  nama.value.trim() ? null : 'Nama lengkap wajib diisi.'],
-            [email, !email.value.trim() ? 'Alamat email wajib diisi.' : EMAIL_RE.test(email.value.trim()) ? null : 'Format email belum benar, contoh: nama@titipcerita.com.'],
+            [email, !email.value.trim() ? 'Alamat email wajib diisi.' : EMAIL_RE.test(email.value.trim()) ? null : 'Format email belum benar, contoh: nama@sapasebaya.com.'],
             [telp,  telp.value.trim() && (digits.length < 9 || digits.length > 15) ? 'Nomor telepon harus 9–15 digit.' : null]
         ]);
         if (!ok) return;
@@ -1027,10 +1027,10 @@ function initLogin() {
     const err = $('#l-error');
     const goNext = () => {
         let nxt = null;
-        try { nxt = sessionStorage.getItem('tc-next'); sessionStorage.removeItem('tc-next'); } catch (e) { /* abaikan */ }
+        try { nxt = sessionStorage.getItem('ss-next'); sessionStorage.removeItem('ss-next'); } catch (e) { /* abaikan */ }
         location.replace(/^[a-z-]+\.html(#[A-Za-z0-9_-]+)?$/.test(nxt || '') && nxt !== 'login.html' ? nxt : 'index.html');
     };
-    if (sessionStorage.getItem('tc-auth') === '1') { goNext(); return; }
+    if (sessionStorage.getItem('ss-auth') === '1') { goNext(); return; }
     tog.addEventListener('click', () => {
         const show = pass.type === 'password';
         pass.type = show ? 'text' : 'password';
@@ -1052,7 +1052,7 @@ function initLogin() {
             return;
         }
         btn.disabled = true; btn.textContent = 'Memproses…'; btn.classList.add('opacity-70');
-        try { sessionStorage.setItem('tc-auth', '1'); } catch (err) { /* abaikan */ }
+        try { sessionStorage.setItem('ss-auth', '1'); } catch (err) { /* abaikan */ }
         setTimeout(goNext, 600);
     });
 }
@@ -1112,15 +1112,15 @@ function initCommon() {
         try { Object.keys(sessionStorage).filter(k => k.startsWith(STORE)).forEach(k => sessionStorage.removeItem(k)); } catch (e) { /* abaikan */ }
         toast('Data demo dikembalikan ke kondisi awal.');
     }));
-    document.querySelectorAll('[data-logout]').forEach(a => a.addEventListener('click', () => { try { sessionStorage.removeItem('tc-auth'); } catch (e) { /* abaikan */ } }));
+    document.querySelectorAll('[data-logout]').forEach(a => a.addEventListener('click', () => { try { sessionStorage.removeItem('ss-auth'); } catch (e) { /* abaikan */ } }));
     document.querySelectorAll('[data-act="forgot"]').forEach(b => b.addEventListener('click', () =>
-        openModal({ title: 'Lupa kata sandi?', message: 'Hubungi administrator utama TitipCerita untuk mengatur ulang kata sandi akun admin Anda.', cancelText: 'Tutup' })));
+        openModal({ title: 'Lupa kata sandi?', message: 'Hubungi administrator utama SapaSebaya untuk mengatur ulang kata sandi akun admin Anda.', cancelText: 'Tutup' })));
 }
 
 document.addEventListener('DOMContentLoaded', () => {
     const name = document.body.dataset.page;
     try {   // cadangan penjaga login (penjaga utama ada di <head> tiap halaman)
-        if (name !== 'login' && sessionStorage.getItem('tc-auth') !== '1') { location.replace('login.html'); return; }
+        if (name !== 'login' && sessionStorage.getItem('ss-auth') !== '1') { location.replace('login.html'); return; }
     } catch (e) { /* abaikan */ }
     if (name && PAGES[name]) initTablePage(name);
     initCommon();
